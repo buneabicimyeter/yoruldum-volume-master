@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="">
+    <h1>yoruldum-volume-master</h1>
+    <button type="button" id="btn-settings" class="icon" data-t-title="settings" title="Ayarlar" aria-label="Ayarlar">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 5.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.9 1.5h2.2l.4 1.7 1.2.7 1.7-.5 1.1 1.9-1.3 1.2v1.4l1.3 1.2-1.1 1.9-1.7-.5-1.2.7-.4 1.7H6.9l-.4-1.7-1.2-.7-1.7.5-1.1-1.9 1.3-1.2V7.3L2.5 6.1l1.1-1.9 1.7.5 1.2-.7.4-1.7Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" id="btn-back" class="icon" data-t-title="back" title="Geri" aria-label="Geri" hidden>
+      <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M7.5 2 3.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" id="btn-close" class="icon" data-t-title="close" title="Kapat" aria-label="Kapat" hidden>
+      <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+
+  <section id="view-main">
+    <p class="muted intro" data-t="intro">Kaydırıcıyla bu sekmenin sesini %600'e kadar aç.</p>
+
+    <div class="card volume" id="volume-card">
+      <div class="volume-head">
+        <span class="label" data-t="volume">Ses</span>
+        <output id="volume-value" for="slider">%100</output>
+      </div>
+      <input type="range" id="slider" min="0" max="600" step="1" value="100" data-t-title="volume">
+      <div class="scale" aria-hidden="true">
+        <span>0</span>
+        <span class="scale-100">100</span>
+        <span>300</span>
+        <span>600</span>
+      </div>
+    </div>
+
+    <div class="segmented" role="radiogroup" data-t-title="presets" id="presets">
+      <button type="button" role="radio" data-preset="default" aria-checked="true">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2.5v2.5h2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-t="presetDefault">Varsayılan</span>
+      </button>
+      <button type="button" role="radio" data-preset="voice" aria-checked="false">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span data-t="presetVoice">Konuşma</span>
+      </button>
+      <button type="button" role="radio" data-preset="bass" aria-checked="false">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2 9.5v-3M5 12V4M8 14V2M11 11V5M14 9V7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span data-t="presetBass">Bas</span>
+      </button>
+    </div>
+
+    <button type="button" id="btn-restore" class="secondary wide" hidden></button>
+    <button type="button" id="btn-reset" class="secondary wide" data-t="reset" hidden>%100'e döndür</button>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <div class="tabs-head" data-t="playing">Ses çalan sekmeler</div>
+    <ul id="tab-list" class="tab-list"></ul>
+    <p id="no-tabs" class="empty" data-t="noTabs" hidden>Şu an ses çalan sekme yok</p>
+  </section>
+
+  <section id="view-settings" hidden>
+    <div class="card settings">
+      <label class="switch-row">
+        <span data-t="remember">Site başına sesi hatırla</span>
+        <input type="checkbox" id="opt-remember" class="switch" role="switch">
+      </label>
+      <p class="muted small" data-t="rememberHint"></p>
+    </div>
+    <div class="card settings row-between">
+      <span id="sites-count" class="muted"></span>
+      <button type="button" id="btn-clear" class="secondary" data-t="clearSites">Kayıtlı siteleri temizle</button>
+    </div>
+  </section>
+
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
