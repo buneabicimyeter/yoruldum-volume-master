@@ -1,16 +1,17 @@
 (() => {
-  const ID = chrome.runtime.getManifest().name + "-overlay";
+  const KEY = "__yoruldumOverlay";
+  const ORIGIN = chrome.runtime.getURL("").slice(0, -1);
   const nonce = typeof window.__yoruldumNonce === "string" ? window.__yoruldumNonce : "";
   window.__yoruldumNonce = undefined;
-  const existing = document.getElementById(ID);
-  if (existing) {
-    existing.dispatchEvent(new Event("yoruldum-close"));
+  if (window[KEY]) {
+    window[KEY]();
     return;
   }
 
   const host = document.createElement("div");
-  host.id = ID;
-  host.style.cssText = "all: initial; position: fixed; top: 12px; right: 12px; z-index: 2147483647;";
+  host.id = "y" + crypto.randomUUID().replace(/-/g, "");
+  const HOST_STYLE = "all: initial !important; position: fixed !important; top: 12px !important; right: 12px !important; z-index: 2147483647 !important; display: block !important; opacity: 1 !important; visibility: visible !important; transform: none !important; filter: none !important; pointer-events: auto !important;";
+  host.setAttribute("style", HOST_STYLE);
   const root = host.attachShadow({ mode: "closed" });
   root.innerHTML = `
     <style>
@@ -53,18 +54,24 @@
   const panel = root.querySelector(".panel");
   const frame = root.querySelector("iframe");
   let ready = false;
+  let loads = 0;
+  let closed = false;
 
   function close() {
+    if (closed) return;
+    closed = true;
+    window[KEY] = undefined;
+    guard.disconnect();
+    clearInterval(watch);
     window.removeEventListener("message", onMessage);
     document.removeEventListener("mousedown", onOutside, true);
     document.removeEventListener("keydown", onKey, true);
-    host.id = "";
     panel.classList.remove("open");
     setTimeout(() => host.remove(), 180);
   }
 
   function onMessage(e) {
-    if (e.source !== frame.contentWindow || !e.data) return;
+    if (e.source !== frame.contentWindow || e.origin !== ORIGIN || !e.data) return;
     if (e.data.type === "yoruldum-size") {
       ready = true;
       frame.style.height = Math.ceil(e.data.height) + "px";
@@ -82,15 +89,24 @@
     if (e.key === "Escape") close();
   }
 
-  host.addEventListener("yoruldum-close", close);
+  const guard = new MutationObserver(close);
+  const tampered = () => {
+    if (!host.isConnected || host.parentNode !== document.documentElement) return true;
+    const cs = getComputedStyle(host);
+    return cs.opacity !== "1" || cs.visibility !== "visible" || cs.display === "none" || cs.position !== "fixed" || cs.transform !== "none" || cs.filter !== "none";
+  };
+  const watch = setInterval(() => { if (tampered()) close(); }, 250);
+  frame.addEventListener("load", () => { if (++loads > 1) close(); });
+  window[KEY] = close;
   window.addEventListener("message", onMessage);
   document.addEventListener("mousedown", onOutside, true);
   document.addEventListener("keydown", onKey, true);
   frame.src = chrome.runtime.getURL("src/popup.html") + "#" + nonce;
   document.documentElement.append(host);
+  guard.observe(host, { attributes: true });
 
   setTimeout(() => {
-    if (ready) return;
+    if (ready || closed) return;
     close();
     try {
       chrome.runtime.sendMessage({ type: "fallback" }).catch(() => {});

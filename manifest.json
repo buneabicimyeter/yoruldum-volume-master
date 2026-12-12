@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "yoruldum-volume-master",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Turn any tab's volume up to 600%, boost voices or bass, and jump to tabs playing audio. Made by asiltares: github.com/buneabicimyeter",
   "homepage_url": "https://github.com/buneabicimyeter/yoruldum-volume-master",
   "minimum_chrome_version": "116",

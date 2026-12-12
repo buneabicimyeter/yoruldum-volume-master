@@ -1,12 +1,16 @@
-if (window.top !== window) {
+const VERIFIED = window.top === window ? Promise.resolve(true) : (() => {
   document.documentElement.style.visibility = "hidden";
-  chrome.runtime.sendMessage({ type: "verify", nonce: location.hash.slice(1) })
+  return chrome.runtime.sendMessage({ type: "verify", nonce: location.hash.slice(1) })
     .then((res) => {
       if (!res?.ok) throw new Error("unverified");
       document.documentElement.style.visibility = "";
+      return true;
     })
-    .catch(() => document.documentElement.replaceChildren());
-}
+    .catch(() => {
+      document.documentElement.replaceChildren();
+      return false;
+    });
+})();
 
 const { t, apply } = globalThis.yoruldumI18n;
 const $ = (id) => document.getElementById(id);
@@ -215,11 +219,12 @@ chrome.tabs.onRemoved.addListener(() => renderTabs());
 const EMBEDDED = window.top !== window;
 
 function closeUI() {
-  if (EMBEDDED) parent.postMessage({ type: "yoruldum-close" }, "*");
+  if (EMBEDDED) VERIFIED.then((ok) => ok && parent.postMessage({ type: "yoruldum-close" }, "*"));
   else window.close();
 }
 
-if (EMBEDDED) {
+if (EMBEDDED) VERIFIED.then((ok) => {
+  if (!ok) return;
   document.documentElement.classList.add("embedded");
   $("btn-close").hidden = false;
   $("btn-close").addEventListener("click", closeUI);
@@ -227,4 +232,4 @@ if (EMBEDDED) {
   new ResizeObserver(() => {
     parent.postMessage({ type: "yoruldum-size", height: document.body.offsetHeight }, "*");
   }).observe(document.body);
-}
+});
