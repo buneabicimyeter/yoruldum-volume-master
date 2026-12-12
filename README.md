@@ -6,6 +6,22 @@
 
 Brave, Chrome ve Edge için ses eklentisi. Açık sekmenin sesini %0 ile %600 arasında ayarlar, konuşmaları ya da basları öne çıkarır ve ses çalan sekmeler arasında tek tıkla geçiş yapar. Arayüz Türkiye'de Türkçe, diğer ülkelerde İngilizce açılır.
 
+## Ekran görüntüleri
+
+<p align="center">
+  <img src="images/01-panel.webp" alt="YouTube'da açık yoruldum-volume-master paneli">
+</p>
+
+<table>
+  <tr>
+    <td align="center"><img src="images/02-voice.webp" width="260" alt="Konuşma ayarıyla %400 ses"><br><sub>%400 ses ve Konuşma ayarı</sub></td>
+    <td align="center"><img src="images/03-restore.webp" width="260" alt="Kayıtlı sesi geri yükleme"><br><sub>Site için kayıtlı sese tek tıkla dönme</sub></td>
+    <td align="center"><img src="images/04-settings.webp" width="260" alt="Ayarlar"><br><sub>Ayarlar</sub></td>
+  </tr>
+</table>
+
+<sub>Örnek video: manifest – TRALALA (Official Music Video)</sub>
+
 ## Özellikler
 
 - **%600'e kadar ses:** kaydırıcıyla, fare tekerleğiyle ya da ok tuşlarıyla ayarla. Yüzdeye çift tıklayınca %100'e döner.
@@ -44,6 +60,22 @@ Brave, Chrome ve Edge için ses eklentisi. Açık sekmenin sesini %0 ile %600 ar
 # yoruldum-volume-master
 
 A volume extension for Brave, Chrome and Edge. It sets the current tab's volume anywhere from 0% to 600%, brings out voices or bass, and lets you jump between tabs playing audio with one click. The interface is in Turkish in Turkey and in English elsewhere.
+
+## Screenshots
+
+<p align="center">
+  <img src="images/en/01-panel.webp" alt="yoruldum-volume-master panel open on YouTube">
+</p>
+
+<table>
+  <tr>
+    <td align="center"><img src="images/en/02-voice.webp" width="260" alt="400% volume with the Voice preset"><br><sub>400% volume with the Voice preset</sub></td>
+    <td align="center"><img src="images/en/03-restore.webp" width="260" alt="Restoring a saved volume"><br><sub>One click back to the site's saved volume</sub></td>
+    <td align="center"><img src="images/en/04-settings.webp" width="260" alt="Settings"><br><sub>Settings</sub></td>
+  </tr>
+</table>
+
+<sub>Sample video: manifest – TRALALA (Official Music Video)</sub>
 
 ## Features
 
